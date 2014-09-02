@@ -91,7 +91,7 @@ Timelines are disjunction's replacement for events, cleanly encapsulating not on
 P.S. Timelines need not be registered at the Phase level; instead -- or additionally -- they may be registered and run by user-defined code in View and Ctrl, allowing for even finer control.
 
 
-# Model Journalling
+## Model Journalling
 
 Model data members often need some association with their previous value (i.e. the value they had in the last framework update) in order for us to compare and see whether a change has just occurred. This is due to the loop-based approach taken by disjunction, different from event-based processing where a change immediately triggers a series of function calls.
 
@@ -100,7 +100,7 @@ In order to store the last value (as well as values from even earlier global upd
 Model also supplies some standard methods to enable easy comparison between journal values in order to quickly determine both whether a change has occurred, and for numeric members, what the delta was.
 
 
-# Order of Processing
+## Order of Processing
 
 The following occurs on every timer tick / framework update, for the current Phase:
 
@@ -111,7 +111,7 @@ The following occurs on every timer tick / framework update, for the current Pha
  # controller simulation using up-to-date Model state
  # render Views recursively from root View down using fresh Model state
 
-# Golden Rules
+## Golden Rules
 
 The MVC paradigm exists to separate View logic / state from Control logic / state.
 
