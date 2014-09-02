@@ -43,6 +43,7 @@ See an [FAQ#Why_forego_the_JS_event_model_in_favour_of_a_loop-based_model? intro
 Given their ubiquity, it is impossible to move away from JS events completely. With disjunction, we need things to happen in an orderly fashion and it is crucial to maintain readable, linear code-flow (which event handlers break); so where may we initiate asynchronous calls and delegate event handlers for these?
 
 | *Initiate async call* | *in method* | *Note* |
+|-----------------------|-------------|--------|
 | YES  | Ctrl.start | |
 | NO  | Ctrl.simulate | Obscures code flow, confounds ordering |
 | NO | Ctrl.finish| Event will never be handled |
