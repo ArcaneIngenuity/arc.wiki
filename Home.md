@@ -12,7 +12,7 @@ Disjunction implements several other conveniences for the real-time applications
 
 Begin by reading the quick [Terminology](Terminology) guide.
 
-Use the [interactive class diagram](http://www.gliffy.com/go/publish/6102142) to learn about disjunction.
+Use the [interactive class diagram](http://www.gliffy.com/go/publish/6102142) to learn about disjunction's architecture.
 
 ![disjunction class diagram](http://www.gliffy.com/go/publish/image/6102142/M.png)
 
