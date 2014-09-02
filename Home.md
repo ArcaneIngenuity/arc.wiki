@@ -89,7 +89,44 @@ Timelines are disjunction's replacement for events, cleanly encapsulating not on
 P.S. Timelines need not be registered at the Phase level; instead -- or additionally -- they may be registered and run by user-defined code in View and Ctrl, allowing for even finer control.
 
 
-# 
+# Model Journalling
+
+Model data members often need some association with their previous value (i.e. the value they had in the last framework update) in order for us to compare and see whether a change has just occurred. This is due to the loop-based approach taken by disjunction, different from event-based processing where a change immediately triggers a series of function calls.
+
+In order to store the last value (as well as values from even earlier global updates), we use what is called model journalling. Model journalling consists of specifying certain special arrays of predefined length and type on the Model (Application or Phase) either in the Model's constructor or Ctrl.start(); these arrays are automatically updated by disjunction to shift all older values back *before* any new changes can be made to *current* value (which is always element zero [0] in the array). The array is the journal: It is a history of values that goes back N frames, where N is the size of the journal specified when it is created. Under most circumstances, we use N=2, since we only need to know the current and last values in order to detect a change; however in certain circumstances, it can also be useful to create longer journals where an ongoing history is required.
+
+Model also supplies some standard methods to enable easy comparison between journal values in order to quickly determine both whether a change has occurred, and for numeric members, what the delta was.
 
 
-# 
+# Order of Processing
+
+The following occurs on every timer tick / framework update, for the current Phase:
+
+ # get raw input state
+ # determine pointer-focused View
+ # update model journals
+ # process raw input in context of focused View to create meaningful Model state
+ # controller simulation using up-to-date Model state
+ # render Views recursively from root View down using fresh Model state
+
+# Golden Rules
+
+The MVC paradigm exists to separate View logic / state from Control logic / state.
+
+DO NOT:
+
+ * Use DOM mouse / touch event handlers to do anything other than set View state or call a View helper method (which may affect Model state).
+ * Use any other event handlers (e.g. an XHR handler) to do anything other than set model or service state, or call a service helper method. 
+ * Access View from Ctrl.
+ * Access Ctrl from View.
+ * Change Model state from View.output().
+ * Render from Ctrl.simulate() or View.input() (making changes to a retained mode display from the latter is fine however).
+
+...Bear these in mind because you'll have access to application.phaser.phase at all times so it is trivial to gain access to a View's associated Ctrl or vice versa.
+
+DO:
+
+ * Allow Ctrl and View to communicate via state set in the Model.
+ * Read Model state from anywhere in View and Ctrl.
+ * Write Model state from View.input() (never from output!) and anywhere in Ctrl.
+ * Use the Application model instead of the Phase model when information persists throughout the lifetime of the application or when you need to pass state between phases when changing phase.
