@@ -21,7 +21,7 @@ Our instance of App contains:
 * Timer which is the basis of disjunction's loop. Application is never overridden (final class).
 * Application-level Model (for optional use), which may be used both for data that is general to all Phases, or that we wish to pass between Phases when changing phase.
 
-# Phases
+## Phases
 
 Phases are used to separate an application into distinct processing modes or "screens". For example, a game might have a menu screen, a play screen, and a high scores screen. Each of these process in distinctly different ways, and thus should be implemented as distinct Phases. Phases are named and composed (of a Model, View and Controller) but never overridden (final class).
 
@@ -29,14 +29,14 @@ The Phaser manages Phase changes. You may create Phases which you would then add
 
 A Phase contains your custom Model, View and Controller specific to that Phase of your application. Only one Phase can be active at a time, and that Phase runs various Ctrl and View methods on every framework (global) update, affecting the Model and rendering an updated View of your application environment. Phase is named, and composed of it's respective MVC, but never overridden (final class).
 
-# Ctrls (Controllers)
+## Ctrls (Controllers)
 The Controller / Ctrl (specifically the update/simulate function) holds your logic that affects the model based on other model values. Generally, Ctrl does not and should not access raw input information... although it is capable of doing so. This is because Views are meant to translate raw input into meaningful Model information (see below) for the Ctrl to use during simulate(). Override Ctrl with your custom methods and data members in order to update the Application/Phase state (AKA "simulate world state") after input has been translated into the data model for use, but before rendering takes place.
 
-# Views
+## Views
 View(s) have a twofold purpose: firstly to render to the display (obviously), and secondly to receive input: the currently focused View will translate raw input into meaningful, Application- or Phase-specific Model state... the focused View acts as the intermediary that translates raw device channel input into meaningful game state information within the data model (the true state of the simulation) so that it may be acted upon by the Ctrl and used for rendering, each framework update. This avoids simulation logic from being tightly coupled to raw inputs which may change based on controller bindings, connected devices and so on. While every Phase is associated with a single root View (which tends to represent the whole screen for that Phase), the root View may further contain subviews, and so on, creating a View tree (similar to the concept of a scenegraph). Any Views that are disabled will not receive input or produce output even though they remain in the View tree. Each View may react both to View state (which tends to be ephemeral) and Application/Phase Model state, in order to render itself. Override View with your custom methods and data members to handle input before the Ctrl simulates the world, and output / render the View after the Ctrl simulates the world.
 
 
-# (JS) Disjunction's loop vs. DOM events
+## (JS) Disjunction's loop vs. DOM events
 
 See an [FAQ#Why_forego_the_JS_event_model_in_favour_of_a_loop-based_model? introduction] to the fundamental conflict between an event- and a loop-based processing model. Disjunction is inherently synchronous; event handlers are the tail-end of asynchronous operations. Asynchronous ops may break ordering in a synchronous processing model. In order to maintain synchronicity, we must handle events correctly within disjunction.
 
@@ -68,9 +68,11 @@ So when when we do need to handle events, how should we do this?
 Lastly, where event handlers are needed, it is a good idea not to nest them, instead making them separate methods on your service and chaining them (using ES5's bind functionality as seen in examples). This, however, is more of a suggestion that a mandate.
 
 
-# Timeline: A loop-synchronised, durative Event
+## Timelines: Improved Events
 
-Timelines are a way for us to group together in a single class / module, code that denotes the beginning, duration, and end of a particular task or process. Because disjunction's MVC separates logic along Ctrl and View lines, code which should be viewed as a linear flow will be fragmented between View.input(), Ctrl.simulate(), and View.output(). We thus tend to have to jump around between Ctrl and View files to follow what is happening, making code maintenance difficult in some circumstances. Furthermore, filling the above functions with conditionals for a range of different (and potentially concurrent) processes or tasks can create clutter in these functions very quickly, in any Phase that carries moderately complex logic. 
+Timelines are a newer, better event that crucially are _loop-synchronised_ and _have duration_. They group, in a single class / module, code that denotes the beginning, duration, and end of a task or process.
+
+Because disjunction's MVC separates logic along Ctrl and View lines, code which should be viewed as a linear flow will be fragmented between View.input(), Ctrl.simulate(), and View.output(). We thus tend to have to jump around between Ctrl and View files to follow what is happening, making code maintenance difficult in some circumstances. Furthermore, filling the above functions with conditionals for a range of different (and potentially concurrent) processes or tasks can create clutter in these functions very quickly, in any Phase that carries moderately complex logic. 
 
 Timeline, however, has two methods, istoStart() and isToFinish(), which are called in framework code and in so doing automatically trigger the Timeline's start() and finish() functions respectively under the correct conditions. The current set of tasks that have been start()ed are then run every frame till they finish(), which is again, detected by the framework. All of this is handled directly within Phase, which is framework-internal.
 
