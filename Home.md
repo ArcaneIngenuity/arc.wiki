@@ -58,7 +58,7 @@ Given their ubiquity, it is impossible to move away from JS events completely. W
 | YES  | Timeline.finish | |
 | YES  | Service methods | Store state for most asynch ops |
 
-In short, simulate(), output() and finish() should not contain async calls or set up handlers for such.
+simulate(), output() and finish() should not contain async calls or set up handlers for such.
 
 So when when we do need to handle events, how should we do this?
 
