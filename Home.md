@@ -36,7 +36,7 @@ The Controller / Ctrl (specifically the update/simulate function) holds your log
 View(s) have a twofold purpose: firstly to render to the display (obviously), and secondly to receive input: the currently focused View will translate raw input into meaningful, Application- or Phase-specific Model state... the focused View acts as the intermediary that translates raw device channel input into meaningful game state information within the data model (the true state of the simulation) so that it may be acted upon by the Ctrl and used for rendering, each framework update. This avoids simulation logic from being tightly coupled to raw inputs which may change based on controller bindings, connected devices and so on. While every Phase is associated with a single root View (which tends to represent the whole screen for that Phase), the root View may further contain subviews, and so on, creating a View tree (similar to the concept of a scenegraph). Any Views that are disabled will not receive input or produce output even though they remain in the View tree. Each View may react both to View state (which tends to be ephemeral) and Application/Phase Model state, in order to render itself. Override View with your custom methods and data members to handle input before the Ctrl simulates the world, and output / render the View after the Ctrl simulates the world.
 
 
-# Disjunction's loop vs. DOM JS events ==
+# Disjunction's loop vs. DOM JS events
 
 See an [FAQ#Why_forego_the_JS_event_model_in_favour_of_a_loop-based_model? introduction] to the fundamental conflict between an event- and a loop-based processing model. Disjunction is inherently synchronous; event handlers are the tail-end of asynchronous operations. Asynchronous ops may break ordering in a synchronous processing model. In order to maintain synchronicity, we must handle events correctly within disjunction.
 
@@ -58,7 +58,7 @@ Given their ubiquity, it is impossible to move away from JS events completely. W
 | YES  | Timeline.finish | |
 | YES  | Service methods | Store state for most asynch ops |
 
-simulate(), output() and finish() should not contain async calls or set up handlers for such.
+...simulate(), output() and finish() should not contain async calls or set up handlers for such.
 
 So when when we do need to handle events, how should we do this?
 
@@ -68,7 +68,25 @@ So when when we do need to handle events, how should we do this?
 Lastly, where event handlers are needed, it is a good idea not to nest them, instead making them separate methods on your service and chaining them (using ES5's bind functionality as seen in examples). This, however, is more of a suggestion that a mandate.
 
 
-# 
+# Timelines: Replacing Events ==
+
+Timelines are a way for us to group together in a single class / module, code that denotes the beginning, duration, and end of a particular task or process. Because disjunction's MVC separates logic along Ctrl and View lines, code which should be viewed as a linear flow will be fragmented between View.input(), Ctrl.simulate(), and View.output(). We thus tend to have to jump around between Ctrl and View files to follow what is happening, making code maintenance difficult in some circumstances. Furthermore, filling the above functions with conditionals for a range of different (and potentially concurrent) processes or tasks can create clutter in these functions very quickly, in any Phase that carries moderately complex logic. 
+
+Timeline, however, has two methods, istoStart() and isToFinish(), which are called in framework code and in so doing automatically trigger the Timeline's start() and finish() functions respectively under the correct conditions. The current set of tasks that have been start()ed are then run every frame till they finish(), which is again, detected by the framework. All of this is handled directly within Phase, which is framework-internal.
+
+Thus Timeline allows you to see the lifetime of a task or process:
+
+ # under what conditions it will start (usually based on journalled values changing)
+ # under what conditions it will finish
+ # logic comprising its start
+ # logic comprising its ongoing updates
+ # logic comprising its finish
+
+Use of Timelines is recommended wherever finite-lifetime tasks are expected, whether these are controlling a physics body till it comes to rest, activating an AI when a player character enters a new area, or dragging an object in an editor application.
+
+Timelines are disjunction's replacement for events, cleanly encapsulating not only the ability to produce a one-off action, but also to produce an ongoing action with start and finish based off changing conditions in the data Model, making it an extremely powerful pattern.
+
+P.S. Timelines need not be registered at the Phase level; instead -- or additionally -- they may be registered and run by user-defined code in View and Ctrl, allowing for even finer control.
 
 
 # 
