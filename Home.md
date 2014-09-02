@@ -4,7 +4,7 @@ Please refer to the old repository's wiki at https://code.google.com/p/disjuncti
 
 Use the [interactive version of the above diagram](http://www.gliffy.com/go/publish/6102142) explaining disjunction's structure.
 
-# App
+## App
 
 The App is the core of all disjunction's processing.
 
