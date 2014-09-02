@@ -36,7 +36,7 @@ The Controller / Ctrl (specifically the update/simulate function) holds your log
 View(s) have a twofold purpose: firstly to render to the display (obviously), and secondly to receive input: the currently focused View will translate raw input into meaningful, Application- or Phase-specific Model state... the focused View acts as the intermediary that translates raw device channel input into meaningful game state information within the data model (the true state of the simulation) so that it may be acted upon by the Ctrl and used for rendering, each framework update. This avoids simulation logic from being tightly coupled to raw inputs which may change based on controller bindings, connected devices and so on. While every Phase is associated with a single root View (which tends to represent the whole screen for that Phase), the root View may further contain subviews, and so on, creating a View tree (similar to the concept of a scenegraph). Any Views that are disabled will not receive input or produce output even though they remain in the View tree. Each View may react both to View state (which tends to be ephemeral) and Application/Phase Model state, in order to render itself. Override View with your custom methods and data members to handle input before the Ctrl simulates the world, and output / render the View after the Ctrl simulates the world.
 
 
-# Disjunction's loop vs. DOM JS events
+# (JS) Disjunction's loop vs. DOM events
 
 See an [FAQ#Why_forego_the_JS_event_model_in_favour_of_a_loop-based_model? introduction] to the fundamental conflict between an event- and a loop-based processing model. Disjunction is inherently synchronous; event handlers are the tail-end of asynchronous operations. Asynchronous ops may break ordering in a synchronous processing model. In order to maintain synchronicity, we must handle events correctly within disjunction.
 
@@ -68,7 +68,7 @@ So when when we do need to handle events, how should we do this?
 Lastly, where event handlers are needed, it is a good idea not to nest them, instead making them separate methods on your service and chaining them (using ES5's bind functionality as seen in examples). This, however, is more of a suggestion that a mandate.
 
 
-# Timelines: Replacing Events ==
+# Timeline: A loop-synchronised, durative Event
 
 Timelines are a way for us to group together in a single class / module, code that denotes the beginning, duration, and end of a particular task or process. Because disjunction's MVC separates logic along Ctrl and View lines, code which should be viewed as a linear flow will be fragmented between View.input(), Ctrl.simulate(), and View.output(). We thus tend to have to jump around between Ctrl and View files to follow what is happening, making code maintenance difficult in some circumstances. Furthermore, filling the above functions with conditionals for a range of different (and potentially concurrent) processes or tasks can create clutter in these functions very quickly, in any Phase that carries moderately complex logic. 
 
@@ -113,7 +113,7 @@ The following occurs on every timer tick / framework update, for the current Pha
 
 The MVC paradigm exists to separate View logic / state from Control logic / state.
 
-DO NOT:
+**Do not:**
 
  * Use DOM mouse / touch event handlers to do anything other than set View state or call a View helper method (which may affect Model state).
  * Use any other event handlers (e.g. an XHR handler) to do anything other than set model or service state, or call a service helper method. 
@@ -124,7 +124,7 @@ DO NOT:
 
 ...Bear these in mind because you'll have access to application.phaser.phase at all times so it is trivial to gain access to a View's associated Ctrl or vice versa.
 
-DO:
+**Do:**
 
  * Allow Ctrl and View to communicate via state set in the Model.
  * Read Model state from anywhere in View and Ctrl.
