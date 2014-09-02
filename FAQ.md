@@ -1,8 +1,8 @@
-# How do I write a simple application using Disjunction?
+## How do I write a simple application using Disjunction?
 
 See [Home](Home).
 
-# Why forego the JS event model in favour of a loop-based model?
+## Why forego the JS event model in favour of a loop-based model?
 
 Common to all native real-time applications, developers must have access to an application loop which:
 
@@ -26,7 +26,7 @@ Note that while disjunction does not (and cannot) entirely forego the event-base
 
 P.S. An analogy may be drawn between the way a disjunction application reads device input state from the model, placed there beforehand as the result of DOM input events, and the way that your typical operating system kernel loop accesses network interface state, made available beforehand by your network interface device, which runs on its own discrete hardware timing loop from the CPU / OS.
 
-# Why JS & C, specifically? Will other languages be supported?
+## Why JS & C? Will other languages be supported?
 In order to enable both rapid prototyping and high performance code from an easily-portable codebase.
 *_HTML5 DOM JavaScript_* is the standard for the open web.
 
@@ -61,7 +61,7 @@ Fortunately, though C lacks a rigid object-oriented structure (whether prototypa
 
 While C & JS are hugely different, they do share the idea of a fairly flexible type system and lack of access control on members.
 
-# Why not use Framework X? Why disjunction?
+## Why not use Framework X? Why disjunction?
 
 Disjunction is close to the metal. It makes a few very basic assumptions that a game written in native code (typically C or C++) would make. That is,
 
@@ -71,10 +71,10 @@ Disjunction is close to the metal. It makes a few very basic assumptions that a 
  * No built-in entity management.
  * Open Input interface which you may extend for devices available on your platform.
 
-# Is Disjunction restrictive in terms of implementing different types of games?
+## Is Disjunction restrictive in terms of implementing different types of games?
 No. Disjunction is built to serve the needs of any sort of game design, from turn based to real-time to hybrid to loop-driven to UI-event-driven as well as hybrids of all of these. It makes no assumptions about timings, rendering, configuration or anything else for that matter. It really is just a barebones framework (the extensions each have a more speoific focus). It is also built to be easily ported across platforms, meaning it has been designed for even greater flexibility. If anything, the framework leaves a great many areas open to your interpretation of how to go about writing your game. So there will be times when you want to know what the recommended practice is within the framework, and that is part of what this FAQ tries to answer.
 
-# How can my entities act if they are only represented as data?
+## How can my entities act if they are only represented as data?
 
 Entities really *are* only data. Functionality which they use (i.e. collections of functions/methods) is typically shared by one or more entities, so there is no need to repeat this logic in every instance of the entity. In fact to do so is wasteful of available memory.
 
@@ -82,20 +82,20 @@ In Disjunction, all logic which allows entities to do what they do (physics, AI,
 
 This architecture encourages a [http://cowboyprogramming.com/2007/01/05/evolve-your-heirachy/ disjoint component-based entity system], where taxonomic restrictiveness through excessive inheritance is entirely avoided. All entities are processed in a single run (this can include everything from characters to trigger regions to particles) and are affected by the processing logic according to their individual attributes stored in their respective entity models.
 
-# I have a 3D model / bitmap. Where do I keep it -- Model or View?
+## I have a 3D model / bitmap. Where do I keep it -- Model or View?
 
 If it's only ever used by the View, it should remain as part of the View's state. However, in some instances, a 3D model or a bitmap might be used for precise collision detection. In this case, it would be wiser to make it part of the Model, so that the Controller can access it. (For the bitmap, you might instead create a bitmask to be stored in the model for collision detection, while the source bitmap remains stored in the View.)
 
-# Why are certain framework members public when they should be private or internal?
+## Why are certain framework members public when they should be private or internal?
 
 Disjunction is built primary for C & JS. Neither of these languages support the concept of access control on members.
 
-# How fast is Disjunction? Will it slow my application down?
+## How fast is Disjunction? Will it slow my application down?
 
 The framework itself is featherweight, and uses only the simplest of operations such as list/array access, and dictionaries/hashes where possible. So it should have an unnoticeable impact on your game's speed, and in fact may even speed things up since it follows best practices in timing and update logic. If you are seeing slowdowns, try playing with the update periods for your Controller and View. Generally one should be evenly divisible into another (e.g. 30ms/60ms, 100ms/25ms). It is important to note that Disjunction uses a fixed timestep, accumulate/consume approach to timing. So on platforms where inbuilt timers are irregular (eg. Flash), you may notice minute speedups and slowdowns.
 
 In regards to the Disjunction Extensions, in particular the View extensions, these should run at a good speed, however the author makes no claim to being a master of optimisation and you are more than welcome to customise these classes or create your own for faster rendering.
 
-=== How do I use Disjunction to manage entities? ===
+## How do I use Disjunction to manage entities?
 
 Disjunction leaves this up to you, as Entity processing depends on the data structures used to represent entities, which come in many different forms and have performance impacts which are left to you to decide.
