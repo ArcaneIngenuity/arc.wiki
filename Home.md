@@ -104,12 +104,12 @@ Model also supplies some standard methods to enable easy comparison between jour
 
 The following occurs on every timer tick / framework update, for the current Phase:
 
- # get raw input state
- # determine pointer-focused View
- # update model journals
- # process raw input in context of focused View to create meaningful Model state
- # controller simulation using up-to-date Model state
- # render Views recursively from root View down using fresh Model state
+1. get raw input state
+2. determine pointer-focused View
+3. update model journals
+4. process raw input in context of focused View to create meaningful Model state
+5. controller simulation using up-to-date Model state
+6. render Views recursively from root View down using fresh Model state
 
 ## Golden Rules
 
