@@ -13,6 +13,13 @@ There are two ways to create the App at present:
 * Set up the App structure as markup (HTML, XML) for use by the AppBuilder - RECOMMENDED
 * Manually create App with its associated Timer, Phases, Services, Inputs and Model/View/Controller per Phase.
 
+# Phases
+
+Phases are used to separate an application into distinct processing modes or "screens". For example, a game might have a menu screen, a play screen, and a high scores screen. Each of these process in distinctly different ways, and thus should be implemented as distinct Phases. Phases are named and composed (of a Model, View and Controller) but never overridden (final class).
+
+The Phaser manages Phase changes. You may create Phases which you would then add to the Phaser using app.phaser.add(...) manually, or use the AppBuilder? (JS) to do this for you from some markup / configuration data. The Phaser is also never to be overridden (final class).
+
+A Phase contains your custom Model, View and Controller specific to that Phase of your application. Only one Phase can be active at a time, and that Phase runs various Ctrl and View methods on every framework (global) update, affecting the Model and rendering an updated View of your application environment. Phase is named, and composed of it's respective MVC, but never overridden (final class).
 Our instance of App contains:
 
 * Phaser and its Phases.
