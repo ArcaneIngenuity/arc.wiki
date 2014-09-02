@@ -1,4 +1,4 @@
-Begin with the quick [Terminology] guide.
+Begin with the quick [Terminology](Terminology) guide.
 
 ![disjunction class diagram](http://www.gliffy.com/go/publish/image/6102142/M.png)
 
