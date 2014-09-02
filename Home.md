@@ -2,14 +2,13 @@ Disjunction is a lightweight framework for real-time games, apps and simulations
 
 JS allows for rapid prototyping, while C supplies high performance and system-level control. The framework is structured to allow easy manual porting between these languages.
 
-Disjunction exists to create several conveniences for the real-time applications developer:
+Disjunction implements several other conveniences for the real-time applications developer:
 
-* Map DOM JS's event-based programming model to the loop-based familiar to real-time applications developers
-* Keeps application model state & associated logic separate from renderer state * rendering logic (MVC) - minimise tightly-coupled, brittle code
-* Timing and synchronisation handled flexibly, effectively and transparently
-* Divide different phases of application processing up modularly
-* Provide minimal useful structure while maintaining performance benefits and fine synchronisation / task ordering
-* (JS) No more callback hell; take complete control of your application code on a frame-by-frame basis
+* Keeps application model state & associated logic separate from renderer state * rendering logic (MVC) - minimise tightly-coupled, brittle code.
+* Timing and synchronisation are handled flexibly, effectively and transparently.
+* Divides different phases of application processing up in a modular way.
+* Provides minimal useful structure while maintaining performance benefits and synchronisation and ordering.
+* (JS) DOM JS's event-based programming model to the loop-based familiar to real-time applications developers; no more callback hell.
 
 Begin by reading the quick [Terminology](Terminology) guide.
 
