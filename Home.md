@@ -1,8 +1,9 @@
-Begin with the quick [Terminology](Terminology) guide.
+Begin by reading the quick [Terminology](Terminology) guide.
+
+Use the [interactive class diagram](http://www.gliffy.com/go/publish/6102142) to learn about disjunction.
 
 ![disjunction class diagram](http://www.gliffy.com/go/publish/image/6102142/M.png)
 
-Use the [interactive version of the above diagram](http://www.gliffy.com/go/publish/6102142) explaining disjunction's structure.
 
 ## App
 
