@@ -1,4 +1,4 @@
-Disjunction is a lightweight framework for real-time games, apps and simulations development. It exists primarily for JS and C usage (though there is no other languages may later be supported).
+Disjunction is a lightweight framework for real-time games, apps and simulations development. It exists primarily for JS and C usage; other languages may later be supported.
 
 JS allows for rapid prototyping, while C supplies high performance and system-level control. The framework is structured to allow straightforward manual porting of your codebase between these languages.
 
