@@ -1,4 +1,4 @@
-## How do I write a simple application using Disjunction?
+## How do I write a simple application?
 
 See [Home](Home).
 
