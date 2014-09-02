@@ -1,4 +1,4 @@
-Please refer to the old repository's wiki at https://code.google.com/p/disjunction
+Begin with the quick [Terminology] guide.
 
 ![disjunction class diagram](http://www.gliffy.com/go/publish/image/6102142/M.png)
 
