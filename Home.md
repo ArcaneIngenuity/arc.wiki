@@ -124,6 +124,10 @@ The following occurs on every timer tick / framework update, for the current Pha
 5. controller simulation using up-to-date Model state
 6. render Views recursively from root View down using fresh Model state
 
+![disjunction flow diagram](http://www.gliffy.com/go/publish/image/6119034/M.png)
+
+See the [interactive flow diagram](http://www.gliffy.com/go/publish/image/6119034).
+
 ## Golden Rules
 
 The MVC paradigm exists to separate View logic / state from Control logic / state.
