@@ -149,4 +149,4 @@ The MVC paradigm exists to separate View logic / state from Control logic / stat
  * Allow Ctrl and View to communicate via state set in the Model.
  * Read Model state from anywhere in View and Ctrl.
  * Write Model state from View.input() (never from output!) and anywhere in Ctrl.
- * Use the Application model instead of the Phase model when information persists throughout the lifetime of the application or when you need to pass state between phases when changing phase.
+ * Use the Application model instead of the Phase model when information persists throughout the lifetime of the application or when you need to pass state when changing from Phase to Phase.
