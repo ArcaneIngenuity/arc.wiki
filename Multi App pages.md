@@ -1,3 +1,5 @@
+This is a JS-only feature.
+
 A multi-App page is a webpage that embeds several different disjunction `App`s running side-by-side. Outside of any performance concerns which may arise -- and which will need to be handled in client code -- there are a few additional considerations. Multi-app pages:
 
 * Must give a unique CSS `id` to each individual App to be used in the page. This should be the name of the app, capitalised (in order to gel with the naming conventions noted below).
