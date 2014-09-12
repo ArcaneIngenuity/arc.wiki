@@ -1,0 +1,9 @@
+A multi-app page is a webpage that embeds several different disjunction Apps running side-by-side. Outside of any performance concerns which may arise -- and which will need to be handled in client code -- there are a few additional considerations. Multi-app pages:
+
+* Must give a unique (CSS) ID to each individual App to be used in the page.
+
+* Must use namespaces for each App's classes (recommend the name of the App itself in lower case); declare your classes as `window.MyAppName.MyCtrl` or `window.MyAppName.MyView`; declare your instances `window.MyAppName.app` with all other instances accessible through the `app` instance.
+
+* Tend to embed each App in DOM elements *not* controlled by disjunction. Thus it is very important to make sure that your coordinate systems and transforms are correct, whether in 2D or 3D... You will need to ensure that any View code takes into account its ancestors' respective positions onscreen. As always, use Pointer rather than the pointing device it wraps, since it will get correct position within the current element as opposed to the global window position, while Element.getBoundingClientRect() can solve other problems by getting the absolute position of any disjunction DOM element in the window, irrespective of any non-disjunction element(s) it is contained in. 
+
+* Can be communicated with by the master page logic simply by getting access to a Service via `window.MyAppName.app.services`; remembering that Services work as proxies for events to enter disjunction app state, and that they have methods which can be called from outside, so you may use Services just as you would any (non-disjunction) helper class.
