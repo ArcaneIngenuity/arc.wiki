@@ -151,3 +151,5 @@ The MVC paradigm exists to separate View logic / state from Control logic / stat
  * Write Model state from View.input() (never from output!) and anywhere in Ctrl.
  * Use the Application model instead of the Phase model when information persists throughout the lifetime of the application or when you need to pass state when changing from Phase to Phase.
  * Use Pointer to get access to the View under the Pointer position, rather than accessing the Pointer device itself (e.g. mouse); Pointer will provide local coordinates within that active View which is typically what's needed.
+
+See [Multi-App-pages] for further guidelines on using multiple disjunction apps running simultaneously in a page.
