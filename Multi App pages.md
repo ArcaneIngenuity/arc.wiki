@@ -1,4 +1,4 @@
-This is a JS-only feature.
+**(This is a JS-only feature.)**
 
 A multi-App page is a webpage that embeds several different disjunction `App`s running side-by-side. Outside of any performance concerns which may arise -- and which will need to be handled in client code -- there are a few additional considerations. Multi-app pages:
 
