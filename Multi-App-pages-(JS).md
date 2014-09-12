@@ -4,7 +4,7 @@ A multi-App page is a webpage that embeds several different disjunction `App`s r
 
 * Must use namespaces for each App's classes (recommend the name of the App itself in lower case); declare your classes as `window.MyAppName.MyCtrl` or `window.MyAppName.MyView`; declare your instances `window.MyAppName.app` with all other instances accessible through the `app` instance.
 
-* Share a `Timer` for reasons of efficiency and sanity. This should be declared on page load as follows: `var apps = (new AppBuilder()).buildByIds(['Tagger']); (new TimerWhatever(apps)).start();`
+* Share a `Timer` for reasons of efficiency and sanity. This should be declared on page load as follows: `var apps = (new AppBuilder()).buildByIds(['AppOne', 'AppTwo']); (new TimerWhatever(apps)).start();`
 
 * Tend to embed each App in DOM elements *not* controlled by disjunction. Thus it is very important to make sure that your coordinate systems and transforms are correct, whether in 2D or 3D, i.e. you will need to ensure that any `View` code takes into account its ancestors' respective positions onscreen. As always, use `Pointer` rather than the input device it wraps, since Pointer will supply accurate position _within_ the element under the `Pointer`, as opposed to the global window position, while Element.getBoundingClientRect() can solve other problems by getting the absolute position of any disjunction DOM element in the window, irrespective of any non-disjunction element(s) it is contained in. 
 
