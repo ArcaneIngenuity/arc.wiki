@@ -2,6 +2,10 @@
 
 See [Home](Home).
 
+## Why is my View not responding to input events (JS)?
+
+The DOM element to which your View (containing the `input()` method in question) attaches may not have a valid `tabindex` attribute (i.e. a -1 value). This is a common default on elements like `<div>`s.
+
 ## Why forego the JS event model in favour of a loop-based model?
 
 Common to all native real-time applications, developers must have access to an application loop which:
