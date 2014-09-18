@@ -4,7 +4,7 @@ See [Home](Home).
 
 ## Why is my View not responding to input events (JS)?
 
-The DOM element to which your View (containing the `input()` method in question) attaches may not have a valid `tabindex` attribute (i.e. a -1 value). This is a common default on elements like `<div>`s.
+The DOM element to which your View (containing the `input()` method in question) attaches may be missing a valid width or height and/or a valid `tabindex` attribute (i.e. a -1 value). This is a common default on elements like `<div>`s.
 
 ## I have a 3D model / bitmap. Where do I keep it -- Model or View?
 
