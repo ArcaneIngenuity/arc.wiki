@@ -73,11 +73,21 @@ While C & JS are hugely different, they do share the idea of a fairly flexible t
 
 Disjunction is close to the metal. It makes a few very basic assumptions that a game written in native code (typically C or C++) would make. That is,
 
- * No event systems. The Timeline "event" system is built on top of / synchronised with disjunction's loop.
+ * No opaque event systems. `Timeline`s replace events and are built atop / synchronised with disjunction's loop.
  * UI assumptions are absolutely minimal; mainly centring around having a focused view that interprets raw input based on context.
  * No built-in renderers (graphics or sound).
- * No built-in entity management.
+ * No built-in entity management -- since entities may number in the hundreds or thousands, control over how you implement your entities is crucial in terms of performance.
  * Open Input interface which you may extend for devices available on your platform.
+
+Disjunction allows:
+ 
+ * Clean Control and View concepts through MVC separation
+ * Quick porting of client to server code (Model-Controller) without having to sift through client rendering code
+ * Simple porting between C and JS (usually JS -> C, prototype to production) with easy change of rendering subsystem, since all View code is inherently separated out, the Ctrl / Model code can remain largely untouched.
+ * Viewing an entire process / flow through Timeline logic.
+ * Fine-grained optimisation where it counts.
+ * Good general application structure in C without unnecessary overheads and complexity of e.g. C++.
+
 
 ## Is Disjunction restrictive in terms of implementing different types of games?
 No. Disjunction is built to serve the needs of any sort of game design, from turn based to real-time to hybrid to loop-driven to UI-event-driven as well as hybrids of all of these. It makes no assumptions about timings, rendering, configuration or anything else for that matter. It really is just a barebones framework (the extensions each have a more speoific focus). It is also built to be easily ported across platforms, meaning it has been designed for even greater flexibility. If anything, the framework leaves a great many areas open to your interpretation of how to go about writing your game. So there will be times when you want to know what the recommended practice is within the framework, and that is part of what this FAQ tries to answer.
