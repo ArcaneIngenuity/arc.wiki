@@ -1,0 +1,3 @@
+Strategisers are used to easily update an array of *independent* controllers running side-by-side. An example might be a Ctrl processing AI vs something that does a completely unrelated control task, like ray picking based on player mouselook.
+
+As such (i.e. just as when manually running sub-`Ctrl`s) `Strategiser.update()` is called by some `Ctrl.update()`, usually but not always on an App's root-level `Ctrl`.
