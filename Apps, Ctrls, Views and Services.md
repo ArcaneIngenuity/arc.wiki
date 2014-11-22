@@ -1,6 +1,6 @@
 `App`s exist to allow disjunction to encapsulate all necessary state for a given application, and perform starts, stops, updates, disposals as well as to use application-independent timing for each app currently running (see [Parallel Apps]). `App` cannot be extended.
 
-`Ctrl`s contain your app logic which affects the state of the world. To do this, it takes current input (as provided by the framework on a per-update basis) and the current state of the `Model`, and uses your custom logic (in `update()` or helper functions which it calls) to update the `Model` to a new state. For a more advanced way of using `Ctrl`s side-by-side, see [Strategiser].
+`Ctrl`s contain your app logic which affects the state of the world. To do this, it takes current input (as provided by the framework on a per-update basis) and the current state of the `Model`, and uses your custom logic (in `update()` or helper functions which it calls) to update the `Model` to a new state. For a more advanced way of using `Ctrl`s side-by-side, see [Parallel Ctrls using Strategiser]().
 
 `View`s have one purpose only and that is to render a scene by reading `Model` state. They should never change the `Model`.
 
