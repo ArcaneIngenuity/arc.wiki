@@ -10,6 +10,8 @@ Packages in disjunction-js are simply objects containing further objects, typica
 
 Packages are also necessary when you need to make class names distinct between `App`s, in this way acting as namespaces. This is a necessity when working with [Parallel Apps](https://github.com/ArcaneIngenuity/disjunction/wiki/Parallel-Apps). So if you have two `Apps`, `Abc` and `Def` which both needed a `Ctrl` called `RootCtrl` while running side-by-side, you could specify the class name in the two `RootCtrl` definitions as `Abc.RootCtrl` and `Def.RootCtrl`, respectively, in order to avoid confusion that disjunction's `Builder` might otherwise experience when trying to instantiate your classes at load time. Note in this case that both _filenames_ could remain simply `RootCtrl.js`; since they would be under different `src` paths, there would be no confusion in this regard.
 
+Note that there is no limit to the depth of packages. You could specify as many levels / "folders" as you desired, e.g. `a.b.c.d.e.f. ...` etc.
+
 If you wish to specify a shortcut / base package name for an `App` in the configuration / markup, you can do so by setting the CSS `class` attribute on the appropriate `<app>` element. To use the example above, specifying `Abc` as your package name at the `App` level would allow you to specify just `Root` (`RootCtrl`) in your `<ctrl>` element's CSS `class` attribute, rather than having to specify `Abc.RootCtrl`.
 
 ### Constants
