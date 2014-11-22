@@ -6,6 +6,6 @@
 
 `Service`s serve several functions:
 * provide a proxy layer between event-based model and loop-based model. Examples include JS (many events) and C where e.g. we are using an event-based windowing system such as those found in modern OSs.
-* provide completely uninterrupted "batch" style processing, as opposed to discrete, fixed timestep game-loop processing as is native to disjunction, e.g. when a worker thread is spawned to calculate some series of values as rapidly as possible with the results to be returned correctly into disjunction's main data model.
+* provide completely uninterrupted "batch" style processing, as opposed to discrete, fixed timestep game-loop processing as is native to disjunction, e.g. when a worker thread is spawned to calculate some series of values as rapidly as possible with the results to be returned correctly into disjunction's `Model`.
 * deal with situations where the line between `Ctrl` and `View` processing blurs, e.g. when using a bitmap asset for collision detection.... this simply avoids "sullying" either `View` or `Ctrl` with calls that are possibly inappropriate (in the MVC sense).
 * Any sort of processing, really, that is a singleton which is to be globally accessible (bearing in mind that disjunction does not make a big fuss about classical OOP access control due to it's being based on C & JS).
