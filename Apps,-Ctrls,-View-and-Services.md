@@ -2,9 +2,7 @@
 
 `Ctrl`s contain your app logic which affects the state of the world. To do this, it takes current input (as provided by the framework on a per-update basis) and the current state of the `Model`, and uses your custom logic (in `update()` or helper functions which it calls) to update the `Model` to a new state. For a more advanced way of using `Ctrl`s side-by-side, see [Strategiser].
 
-simulate() runs every frame -- thus impacted by frame-by-frame changes and so can bind synchronously to the data Model.
-Should never be called from custom code; should only be called by App or a superior Ctrl.
-Exists in an explicit hierarchy usually defined in markup.
+`View`s have one purpose only and that is to render a scene by reading `Model` state. They should never change the `Model`.
 
 `Service`s serve several primary purposes:
 * provide a proxy layer between event-based model and loop-based model. Examples include JS (many events) and C where e.g. we are using an event-based windowing system such as those found in modern OSs.
