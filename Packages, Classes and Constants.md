@@ -1,16 +1,16 @@
+### Classes
+
+Classes (in the OOP sense) in disjunction use the `class` attribute in the markup / configuration. In JS, this attribute is shared with CSS, which must be borne in mind, but provides no real limitations on what can be done with CSS, although it is important to note that CSS `id` should never be used except for disjunction framework purposes. If you need to drill down to a specific `CSS` element, instead specify in CSS your specific path using classes, for example `div.Abc > .root > .info {...}` (including app `class` to the element in question).
+
+Classes are used to specify subclasses of the following for framework use: `Timer`, `Device`, `Service`, `Model`, `View`, and `Ctrl`.
+
 ### Packages
 
 Packages in disjunction-js are simply objects containing further objects, typically used for organisation just as in the Java language.
 
 Packages are also necessary when you need to make class names distinct between `App`s, in this way acting as namespaces. So if you have two `Apps`, `Abc` and `Def` which both needed a `Ctrl` called `RootCtrl`, you could specify the class name in the two `RootCtrl` definitions as `Abc.RootCtrl` and `Def.RootCtrl`, respectively, in order to avoid confusion that disjunction's `Builder` might otherwise experience when trying to instantiate your classes at load time. Note in this case that both _filenames_ could remain simply `RootCtrl.js`; since they would be under different `src` paths, there would be no confusion in this regard.
 
-If you wish to specify a shortcut / base package name for an `App` in the configuration / markup, you can do so by setting the CSS `class` attribute on the appropriate `<app>` element. To use the example above, specifying `Abc` as your package name at the `App` level would allow you to specify just `Root` (`RootCtrl`) in your `<ctrl>` element's CSS `class` attribute, rather than having to specify `Abc.RootCtrl` (see more on this, below).
-
-### Classes
-
-Classes (in the OOP sense) in disjunction use the `class` attribute in the markup / configuration. In JS, this attribute is shared with CSS, which must be borne in mind, but provides no real limitations on what can be done with CSS, although it is important to note that CSS `id` should never be used except for disjunction framework purposes. If you need to drill down to a specific `CSS` element, instead specify in CSS your specific path using classes, for example `div.Abc > .root > .info {...}` (including app `class` to the element in question).
-
-Classes are used to specify subclasses of the following for framework use: `Timer`, `Device`, `Service`, `Model`, `View`, and `Ctrl`.
+If you wish to specify a shortcut / base package name for an `App` in the configuration / markup, you can do so by setting the CSS `class` attribute on the appropriate `<app>` element. To use the example above, specifying `Abc` as your package name at the `App` level would allow you to specify just `Root` (`RootCtrl`) in your `<ctrl>` element's CSS `class` attribute, rather than having to specify `Abc.RootCtrl`.
 
 ### Constants
 
