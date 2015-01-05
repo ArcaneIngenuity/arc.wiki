@@ -115,9 +115,9 @@ The MVC paradigm exists to separate View logic / state from Control logic / stat
 **Do:**
 
  * Allow Ctrl and View to communicate via state set in the Model.
- * Read Model state from anywhere in View and Ctrl.
- * Write Model state from View.input() (never from output!) and anywhere in Ctrl.
- * Use the Application model instead of the Phase model when information persists throughout the lifetime of the application or when you need to pass state when changing from Phase to Phase.
+ * Read Model state anywhere in View and Ctrl.
+ * Write Model state anywhere in Ctrl.
+ * Update display state in View.
  * Use Pointer to get access to the View under the Pointer position, rather than accessing the Pointer device itself (e.g. mouse); Pointer will provide local coordinates within that active View which is typically what's needed.
  * ([COMING SOON](https://github.com/ArcaneIngenuity/disjunction/issues/11)) Use `Periodiser`s to perform periodic updates to logic which you don't want to run every frame, but only every so often (say every N number of frames or every T seconds).
 
