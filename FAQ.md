@@ -50,6 +50,7 @@ P.S. An analogy may be drawn between the way a disjunction application reads dev
 
 ## Why JS & C? Will other languages be supported?
 JS provides rapid prototyping and out-of-box cross-platform capabilties.
+
 C provides native code performance and low-level control.
 
 Though C lacks object-oriented structure (whether prototypal or classical) by default, disjunction-C provides solid structure for the development of real-time applications, with the very basic object structures in place and without the need for clunky, performance-costly OO concepts like inheritance that are rarely necessary (disjunction favours composition over inheritance).
