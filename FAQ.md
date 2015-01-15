@@ -1,6 +1,21 @@
-## How do I write a simple application?
+## Why not use Framework X? Why disjunction?
 
-See [Home](Home).
+Disjunction is close to the metal. It makes a few very basic assumptions that a game written in native code (typically C or C++) would make. That is,
+
+ * No opaque event systems. `Timeline`s replace events and are built atop / synchronised with disjunction's loop.
+ * UI assumptions are absolutely minimal; mainly centring around having a focused view that interprets raw input based on context.
+ * No built-in renderers (graphics or sound).
+ * No built-in entity management -- since entities may number in the hundreds or thousands, control over how you implement your entities is crucial in terms of performance.
+ * Open Input interface which you may extend for devices available on your platform.
+
+Disjunction allows:
+ 
+ * Clean Control and View concepts through MVC separation
+ * Quick porting of client to server code (Model-Controller) without having to sift through client rendering code
+ * Simple porting between C and JS (usually JS -> C, prototype to production) with easy change of rendering subsystem, since all View code is inherently separated out, the Ctrl / Model code can remain largely untouched.
+ * Viewing an entire process / flow through Timeline logic.
+ * Fine-grained optimisation where it counts.
+ * Good general application structure in C without unnecessary overheads and complexity of e.g. C++.
 
 ## Why is my View not responding to input events (JS)?
 
@@ -69,47 +84,18 @@ Fortunately, though C lacks a rigid object-oriented structure (whether prototypa
 
 While C & JS are hugely different, they do share the idea of a fairly flexible type system and lack of access control on members.
 
-## Why not use Framework X? Why disjunction?
-
-Disjunction is close to the metal. It makes a few very basic assumptions that a game written in native code (typically C or C++) would make. That is,
-
- * No opaque event systems. `Timeline`s replace events and are built atop / synchronised with disjunction's loop.
- * UI assumptions are absolutely minimal; mainly centring around having a focused view that interprets raw input based on context.
- * No built-in renderers (graphics or sound).
- * No built-in entity management -- since entities may number in the hundreds or thousands, control over how you implement your entities is crucial in terms of performance.
- * Open Input interface which you may extend for devices available on your platform.
-
-Disjunction allows:
- 
- * Clean Control and View concepts through MVC separation
- * Quick porting of client to server code (Model-Controller) without having to sift through client rendering code
- * Simple porting between C and JS (usually JS -> C, prototype to production) with easy change of rendering subsystem, since all View code is inherently separated out, the Ctrl / Model code can remain largely untouched.
- * Viewing an entire process / flow through Timeline logic.
- * Fine-grained optimisation where it counts.
- * Good general application structure in C without unnecessary overheads and complexity of e.g. C++.
-
-
-## Is Disjunction restrictive in terms of implementing different types of games?
-No. Disjunction is built to serve the needs of any sort of game design, from turn based to real-time to hybrid to loop-driven to UI-event-driven as well as hybrids of all of these. It makes no assumptions about timings, rendering, configuration or anything else for that matter. It really is just a barebones framework (the extensions each have a more speoific focus). It is also built to be easily ported across platforms, meaning it has been designed for even greater flexibility. If anything, the framework leaves a great many areas open to your interpretation of how to go about writing your game. So there will be times when you want to know what the recommended practice is within the framework, and that is part of what this FAQ tries to answer.
+## Will Disjunction restrict me in implementing different types of games or applications?
+No. Disjunction is a low-level, barebones, loop-based library and as such you can write any kind of app imaginable with it.
 
 ## Why are certain framework members public when they should be private or internal?
-
-Disjunction is built primary for C & JS. Neither of these languages support the concept of access control on members.
+Disjunction is built primarilyy for C & JS. Neither of these languages support the concept of access control on members.
 
 ## How fast is Disjunction? Will it slow my application down?
 
 The framework itself is featherweight, and uses only the simplest of operations such as list/array access, and dictionaries/hashes where possible. So it should have an unnoticeable impact on your game's speed, and in fact may even speed things up since it follows best practices in timing and update logic. If you are seeing slowdowns, try playing with the update periods for your Controller and View. Generally one should be evenly divisible into another (e.g. 30ms/60ms, 100ms/25ms). It is important to note that Disjunction uses a fixed timestep, accumulate/consume approach to timing. So on platforms where inbuilt timers are irregular (eg. Flash), you may notice minute speedups and slowdowns.
 
-In regards to the Disjunction Extensions, in particular the View extensions, these should run at a good speed, however the author makes no claim to being a master of optimisation and you are more than welcome to customise these classes or create your own for faster rendering.
+In cases where there are many individualy renderable elements (hundreds or thousands), you will be better off representing these through a single View than by instantiating many Views (browse the source examples).
 
 ## How do I use Disjunction to manage entities?
 
 Disjunction leaves this up to you, as Entity processing depends on the data structures used to represent entities, which come in many different forms and have performance impacts which are left to you to decide.
-
-## How can my entities act if they are only represented as data?
-
-Entities really *are* only data. Functionality which they use (i.e. collections of functions/methods) is typically shared by one or more entities, so there is no need to repeat this logic in every instance of the entity. In fact to do so is wasteful of available memory.
-
-In Disjunction, all logic which allows entities to do what they do (physics, AI, etc.) is kept centralised. This can either be as methods written directly in your Controller subclass, or in any of a series of separate helper classes, of your creation, which the Controller references. These methods can then be applied to each entity, and certain functions can be parameterised to run only on certain entities, based on their attributes (i.e. their model). This is a bit like using static methods, but avoids the numerous problems which statics can create. Neither the Controller nor any of it's helpers should hold state under any circumstances: all modifications to the game world should be written directly to the Model (to which helpers should have references).
-
-This architecture encourages a [http://cowboyprogramming.com/2007/01/05/evolve-your-heirachy/ disjoint component-based entity system], where taxonomic restrictiveness through excessive inheritance is entirely avoided. All entities are processed in a single run (this can include everything from characters to trigger regions to particles) and are affected by the processing logic according to their individual attributes stored in their respective entity models.
