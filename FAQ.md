@@ -49,7 +49,8 @@ Note that while disjunction does not (and cannot) entirely forego the event-base
 P.S. An analogy may be drawn between the way a disjunction application reads device input state from the model, placed there beforehand as the result of DOM input events, and the way that your typical operating system kernel loop accesses network interface state, made available beforehand by your network interface device, which runs on its own discrete hardware timing loop from the CPU / OS.
 
 ## Why JS & C? Will other languages be supported?
-JS provides rapid prototyping & out-of-box cross-platformness; C provides native code performance.
+JS provides rapid prototyping and out-of-box cross-platform capabilties.
+C provides native code performance.
 
 Though C lacks object-oriented structure (whether prototypal or classical) by default, disjunction-C provides solid structure for the development of real-time applications, with the very basic object structures in place and without the need for clunky, performance-costly OO concepts like inheritance that are rarely necessary (disjunction favours composition over inheritance).
 
