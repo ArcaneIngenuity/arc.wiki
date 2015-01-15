@@ -49,37 +49,9 @@ Note that while disjunction does not (and cannot) entirely forego the event-base
 P.S. An analogy may be drawn between the way a disjunction application reads device input state from the model, placed there beforehand as the result of DOM input events, and the way that your typical operating system kernel loop accesses network interface state, made available beforehand by your network interface device, which runs on its own discrete hardware timing loop from the CPU / OS.
 
 ## Why JS & C? Will other languages be supported?
-In order to enable both rapid prototyping and high performance code from an easily-portable codebase.
-*_HTML5 DOM JavaScript_* is the standard for the open web.
+JS provides rapid prototyping & out-of-box cross-platformness; C provides native code performance.
 
-*PROS*
- 
- # Cross platform deployment out of the box.
- # rapid prototyping / proof-of-concept creation as JS is memory-managed, interpreted, flexible
- # easy communications via HTTP, XHR, WebSockets etc. etc.
- # DOM-based UI creation
- # Rendering via WebGL, Canvas, or DOM
- # Communications via HTTP, HTTPS, XHR, WebSockets (client-server), RTC Data Channels (peer-to-peer)
- # Web Workers for multi-threaded applications
- # Many other useful, cutting-edge features.
-
-*CONS*
- # performance
- # lack of low level of control, especially synchronised access to the DOM event loop
-
-*_C11_* is a mature compiled language producing native binaries.
-
-*PROS*
- # *extremely* high performance applications for *specific* devices.
- # as much control as is possible without writing Assembly code.
- # lightweight core means minimal ways to approach a task
-
-*CONS*
- # syntactically demanding
- # core functionality tends to be quite low-level (can alleviate by using existing libraries)
- # foregoes ideas such as object orientation (while still being capable of such) and memory management in favour of control & performance.
-
-Fortunately, though C lacks a rigid object-oriented structure (whether prototypal or classical), disjunction-C provides solid structure for the development of real-time applications.
+Though C lacks object-oriented structure (whether prototypal or classical) by default, disjunction-C provides solid structure for the development of real-time applications, with the very basic object structures in place and without the need for clunky, performance-costly OO concepts like inheritance that are rarely necessary (disjunction favours composition over inheritance).
 
 While C & JS are hugely different, they do share the idea of a fairly flexible type system and lack of access control on members.
 
