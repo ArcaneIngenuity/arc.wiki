@@ -30,6 +30,17 @@ Use the [interactive class diagram](http://www.gliffy.com/go/publish/6102142) to
 
 In disjunction, events become state at the same rate as Control & View logic write and read that state. Thus, all is synchronised.
 
+## Disjunction
+
+The Disjunction object is a globally-accessible singleton which contains:
+
+* Framework-level ServiceHub with any available services.
+* Framework-level Model (uncommonly used;useful for transferring state between Apps running in parallel)
+* DeviceHub and its I/O devices.
+* Timer which is the basis of disjunction's loop.
+* More than one App instance (running simultaneously if desired).
+
+
 ## App
 
 The App is the core of all disjunction's processing.
@@ -41,17 +52,8 @@ There are two ways to create the App at present:
 
 Our instance of App contains:
 
-
 * Application-level ServiceHub with any available services.
 * Application-level Model (for optional use), which may be used both for data that is general to all Phases, or that we wish to pass between Phases when changing phase.
-
-The Disjunction object is a globally-accessible singleton which contains:
-
-* Framework-level ServiceHub with any available services.
-* Framework-level Model (uncommonly used;useful for transferring state between Apps running in parallel)
-* DeviceHub and its I/O devices.
-* Timer which is the basis of disjunction's loop.
-* More than one App instance (running simultaneously if desired).
 
 ## Ctrls (Controllers)
 
