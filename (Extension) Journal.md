@@ -7,10 +7,18 @@ In order to store the last value (and possibly values from even earlier global u
 Journals provide a more semantic means of doing things like:
 
 `if (a1 != a2) //a's value has changed`
+
 to
+
 `if (a.justChanged())`
-or even
+
+Another example might be 
+
 `if (a.delta > threshold)`
+
+instead of
+
+`if (a1 - a2 > threshold)`
 
 ###Usage
 
