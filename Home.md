@@ -41,12 +41,15 @@ There are two ways to create the App at present:
 
 Our instance of App contains:
 
-* DeviceHub and its I/O devices.
-* ServiceHub with any available services.
+
+* Application-level ServiceHub with any available services.
 * Application-level Model (for optional use), which may be used both for data that is general to all Phases, or that we wish to pass between Phases when changing phase.
 
 The Disjunction object is a globally-accessible singleton which contains:
 
+* Framework-level ServiceHub with any available services.
+* Framework-level Model (uncommonly used;useful for transferring state between Apps running in parallel)
+* DeviceHub and its I/O devices.
 * Timer which is the basis of disjunction's loop.
 * More than one App instance (running simultaneously if desired).
 
