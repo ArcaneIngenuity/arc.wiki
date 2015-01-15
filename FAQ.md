@@ -1,4 +1,4 @@
-Why use disjunction? Why not some other framework?
+## Why use disjunction? Why not some other framework?
 
 Disjunction is close to the metal. It makes a few very basic assumptions that a game written in native code (typically C or C++) would make. That is,
 
