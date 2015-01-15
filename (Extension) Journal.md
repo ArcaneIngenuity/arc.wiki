@@ -14,11 +14,11 @@ to
 
 Another example might be 
 
-`if (a.delta > threshold)`
+`if (a.delta > deltaThreshold)`
 
 instead of
 
-`if (a1 - a2 > threshold)`
+`if (a1 - a2 > deltaThreshold)`
 
 ###Usage
 
