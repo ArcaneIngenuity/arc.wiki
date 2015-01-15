@@ -24,30 +24,6 @@ The DOM element to which your View (containing the `input()` method in question)
 
 If it's only ever used by the View, it should remain as part of the View's state. However, in some instances, a 3D model or a bitmap might be used for precise collision detection. In this case, it would be wiser to make it part of the Model, so that the Controller can access it. (For the bitmap, you might instead create a bitmask to be stored in the model for collision detection, while the source bitmap remains stored in the View.)
 
-## Why forego the JS event model in favour of a loop-based model?
-
-Common to all native real-time applications, developers must have access to an application loop which:
-
- # accepts input device state via the OS, at the current moment in time
- # updates the application state
- # refreshes the display according to new application state
-
-In a loop of this sort (disjunction's), certain conditions are checked and certain actions taken as a result, on every loop iteration. This provides fine-grained control over *what* processing takes place *when* -- critical for a sanely-coded, lightweight real-time application.
-
-However, in DOM JS there already exists a loop which we cannot access directly -- the event system loop which exists in browser-level code. In lower-level languages like C and Java, the OS or runtime environment instead provides critical information (such as input device state) synchronously -- i.e. in synchronisation with the application loop! -- on request.
-
-In DOM JS, these two loops -- the event loop and our mandatory application loop -- may end up at odds due to a lack of synchronisation. Furthermore, event handlers are not a part of a loop-based programming model as they obscure code paths / flow within the context of the application loop (which is otherwise simple to follow). Event handler chaining / nesting is furthermore a well-recognised architectural issue in ECMAScript languages, leading to alternative patterns such as Promises, Signals and the like.
-
-Another way of putting this: Disjunction's main loop mandates inherently synchronous processing; event handlers are the tail-end of asynchronous operations. Asynchronous operations may break ordering in a synchronous processing model. In order to maintain synchronicity and ordering, we must fire and handle events carefully within disjunction.
-
-For the above reasons, disjunction captures and maps the results of input events (for example) to input state *before processing commences within our application loop to which we have access*.
-
-With the DOM event loop no longer threatening synchronisation, we can work directly within the regular structure for real-time apps as described above.
-
-Note that while disjunction does not (and cannot) entirely forego the event-based approach in DOM JS, it largely eliminates it by mapping e.g. network events to network service state, input events to input device state, and so on, each of which are then available by the start of each framework update.
-
-P.S. An analogy may be drawn between the way a disjunction application reads device input state from the model, placed there beforehand as the result of DOM input events, and the way that your typical operating system kernel loop accesses network interface state, made available beforehand by your network interface device, which runs on its own discrete hardware timing loop from the CPU / OS.
-
 ## Why JS & C? Will other languages be supported?
 JS provides rapid prototyping and out-of-box cross-platform capabilties.
 
@@ -72,3 +48,26 @@ In cases where there are many individualy renderable elements (hundreds or thous
 ## How do I use Disjunction to manage entities?
 
 Disjunction leaves this up to you, as Entity processing depends on the data structures used to represent entities, which come in many different forms and have performance impacts which are left to you to decide.
+## Why forego the JS event model in favour of a loop-based model?
+
+Common to all native real-time applications, developers must have access to an application loop which:
+
+ # accepts input device state via the OS, at the current moment in time
+ # updates the application state
+ # refreshes the display according to new application state
+
+In a loop of this sort (disjunction's), certain conditions are checked and certain actions taken as a result, on every loop iteration. This provides fine-grained control over *what* processing takes place *when* -- critical for a sanely-coded, lightweight real-time application.
+
+However, in DOM JS there already exists a loop which we cannot access directly -- the event system loop which exists in browser-level code. In lower-level languages like C and Java, the OS or runtime environment instead provides critical information (such as input device state) synchronously -- i.e. in synchronisation with the application loop! -- on request.
+
+In DOM JS, these two loops -- the event loop and our mandatory application loop -- may end up at odds due to a lack of synchronisation. Furthermore, event handlers are not a part of a loop-based programming model as they obscure code paths / flow within the context of the application loop (which is otherwise simple to follow). Event handler chaining / nesting is furthermore a well-recognised architectural issue in ECMAScript languages, leading to alternative patterns such as Promises, Signals and the like.
+
+Another way of putting this: Disjunction's main loop mandates inherently synchronous processing; event handlers are the tail-end of asynchronous operations. Asynchronous operations may break ordering in a synchronous processing model. In order to maintain synchronicity and ordering, we must fire and handle events carefully within disjunction.
+
+For the above reasons, disjunction captures and maps the results of input events (for example) to input state *before processing commences within our application loop to which we have access*.
+
+With the DOM event loop no longer threatening synchronisation, we can work directly within the regular structure for real-time apps as described above.
+
+Note that while disjunction does not (and cannot) entirely forego the event-based approach in DOM JS, it largely eliminates it by mapping e.g. network events to network service state, input events to input device state, and so on, each of which are then available by the start of each framework update.
+
+P.S. An analogy may be drawn between the way a disjunction application reads device input state from the model, placed there beforehand as the result of DOM input events, and the way that your typical operating system kernel loop accesses network interface state, made available beforehand by your network interface device, which runs on its own discrete hardware timing loop from the CPU / OS.
