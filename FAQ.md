@@ -20,7 +20,7 @@ Disjunction allows:
 
 The DOM element to which your View (containing the `input()` method in question) attaches may be missing a valid width or height and/or a valid `tabindex` attribute (i.e. a -1 value). This is a common default on elements like `<div>`s.
 
-## I have a 3D model / bitmap. Where do I keep it -- Model or View?
+## I have a 3D model / bitmap. Where do I keep it: Model or View?
 
 If it's only ever used by the View, it should remain as part of the View's state. However, in some instances, a 3D model or a bitmap might be used for precise collision detection. In this case, it would be wiser to make it part of the Model, so that the Controller can access it. (For the bitmap, you might instead create a bitmask to be stored in the model for collision detection, while the source bitmap remains stored in the View.)
 
