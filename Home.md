@@ -43,17 +43,15 @@ The Disjunction object is a globally-accessible singleton which contains:
 
 ## App
 
-The App is the core of all disjunction's processing.
+The App is the core of all disjunction's processing. Our instance of App contains:
+
+* Application-level ServiceHub with any available services.
+* Application-level Model (for optional use), which may be used both for data that is general to all Phases, or that we wish to pass between Phases when changing phase.
 
 There are two ways to create the App at present:
 
 * Set up the App structure as markup (HTML, XML) for use by the AppBuilder - RECOMMENDED
 * Manually create App with its associated Timer, Services, Inputs and Models, Views and Controllers.
-
-Our instance of App contains:
-
-* Application-level ServiceHub with any available services.
-* Application-level Model (for optional use), which may be used both for data that is general to all Phases, or that we wish to pass between Phases when changing phase.
 
 ## Ctrls (Controllers)
 
