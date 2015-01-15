@@ -1,6 +1,6 @@
 Disjunction is a lightweight framework for real-time games, apps and simulations development. It exists primarily for JS and C usage; other languages may later be supported.
 
-JS allows for rapid prototyping, while C supplies native platform performance & control. The framework is structured to allow easy manual porting between these languages.
+The JS version allows for rapid prototyping, while the C version supplies native platform performance & control. The framework is structured to allow easy manual porting between these languages.
 
 Disjunction implements several other conveniences for the real-time applications developer:
 
@@ -18,6 +18,20 @@ Use the [interactive class diagram](http://www.gliffy.com/go/publish/6102142) to
 
 (Note: The above diagram has yet to be updated to remove Phase, a concept which no longer exists.)
 
+## Why & How
+
+MVC: A tried, proven approach to eliminating one of the most common areas of confusion when writing code - whether or not one is dealing with control (business) or rendering logic. It is unfortunately less common in real-time applications, where a single logic flow is often used to control both these aspects. Disjunction solves this problem by separating out control and logic into separate functions / classes.
+
+Loop control over events: By default, DOM JS is an event-driven language / platform. Events are useful for certain systems - notably form-based, UI-centric applications like most web apps that JS was initially introduced to support; however, even within this traditional remit, complaints have often been heard around the woes of daisy chaining event listeners / handlers in user code. With the notable advent of real-time processing technologies to the JS fold in recent years (WebGL and requestAnimationFrame to name just a couple), a schism becomes apparent between the opaque, browser-internal loop on which the event system is run, and the explicit loops used for control and rendering logic in user code. A complex real-time application needs a single loop where we as the user can carefully order actions that take place based off of existing state.
+
+This becomes even more critical when we introduce MVC as the primary separation of concerns. Considering that Controller and View code need to run off the same, synchronised state, We now want to ensure that absolutely everything runs off the same processing loop, transparently.
+
+Disjunction 
+
+Put it this way: If
+
+
+If an app only has a trivial real-time aspect, an approach like disjunction's may be overkill. However, for any more complex app where we need to synchronise operations into different phases
 ## App
 
 The App is the core of all disjunction's processing.
