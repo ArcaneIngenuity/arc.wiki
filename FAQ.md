@@ -3,7 +3,6 @@
 Disjunction is close to the metal. It makes a few very basic assumptions that a game written in native code (typically C or C++) would make. That is,
 
  * No opaque event systems. `Timeline`s replace events and are built atop / synchronised with disjunction's loop.
- * UI assumptions are absolutely minimal; mainly centring around having a focused view that interprets raw input based on context.
  * No built-in renderers (graphics or sound).
  * No built-in entity management -- since entities may number in the hundreds or thousands, control over how you implement your entities is crucial in terms of performance.
  * Open Input interface which you may extend for devices available on your platform.
@@ -11,8 +10,8 @@ Disjunction is close to the metal. It makes a few very basic assumptions that a 
 Disjunction allows:
  
  * Clean Control and View concepts through MVC separation
- * Quick porting of client to server code (Model-Controller) without having to sift through client rendering code
- * Simple porting between C and JS (usually JS -> C, prototype to production) with easy change of rendering subsystem, since all View code is inherently separated out, the Ctrl / Model code can remain largely untouched.
+ * Easy portability of control code (Model & Controller) from client to server without sifting through rendering code
+ * Easy portability between C and JS (usually JS -> C, prototype to production) with easy change of rendering subsystem, since all View code is inherently separated out, the Ctrl / Model code can remain largely untouched.
  * Viewing an entire process / flow through Timeline logic.
  * Fine-grained optimisation where it counts.
  * Good general application structure in C without unnecessary overheads and complexity of e.g. C++.
