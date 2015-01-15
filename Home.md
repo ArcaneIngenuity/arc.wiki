@@ -97,17 +97,15 @@ Model also supplies some standard methods to enable easy comparison between jour
 
 The following occurs on every timer tick / framework update, for the current Phase:
 
-1. get raw input state
-2. determine pointer-focused View
-3. update model journals
-4. process raw input in context of focused View to create meaningful Model state
-5. controller simulation using up-to-date Model state
-6. render Views recursively from root View down using fresh Model state
+1. get raw input state (framework) / store DOM events in model (user code)
+2. update model journals
+3. controller simulation using up-to-date Model state
+4. render Views recursively from root View down using up-to-date Model state
 
 See the [interactive flow diagram](http://www.gliffy.com/go/publish/image/6119034).
 
 ![disjunction flow diagram](http://www.gliffy.com/go/publish/image/6119034/M.png)
-
+(diagram is obsolete)
 
 ## Golden Rules
 
