@@ -2,9 +2,7 @@
 
 Model members, in particular primitive values, often need some association with their previous value (i.e. the value they had in the last framework update) in order for us to compare and see whether changes have occurred. This is due to the loop-based approach taken by disjunction, different from event-based processing where a change immediately triggers a series of function calls.
 
-A Journal consists of an array (of predefined length) of entries with entries 0..n being newest to oldest entry, respectively. Journals are specified either on the Model (Application or Phase) either in it's constructor or in Ctrl.start(). Why not just call them arrays? Because Journals also consist of associated, framework-defined logic for operating on these arrays.
-
-Journals exist so that changing values can be batched and checked in a loop by generic code, thus avoiding cluttering function space. In doing so, they additionally provide a more semantic means of doing things like:
+A Journal is a thin encapsulation of a fixed-length array. The array consists of entries with entries 0..n being newest to oldest entry, respectively. Journals are specified either on the Model in it's constructor or in Ctrl.start(). The encapsulation exists so that changing values can be batched and checked in a loop by generic code, thus avoiding cluttering function space. In doing so, they additionally provide a more semantic means of doing things like:
 
 `if (a1 != a2) //a's value has changed`
 
