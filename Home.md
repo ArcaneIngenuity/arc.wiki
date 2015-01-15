@@ -16,7 +16,7 @@ Use the [interactive class diagram](http://www.gliffy.com/go/publish/6102142) to
 
 ![disjunction class diagram](http://www.gliffy.com/go/publish/image/6102142/M.png)
 
-(Note: The above diagram has yet to be updated to remove Phase, a concept which no longer exists.)
+(diagram is obsolete - no more Phase / Phaser)
 
 ## Why & How
 
