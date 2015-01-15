@@ -67,7 +67,7 @@ The Model (at framework level and at the per-App level) stores the state the rep
 
 Models are read from and written to by Ctrls; while Views only read the Model (any ephemeral View state is stored in the View itself, not the Model).
 
-See [(Core) Model](Model) for more information on Models and how they should be used.
+See [Model]((Core) Model) for more information on Models and how they should be used.
 
 ## Order of Processing
 
