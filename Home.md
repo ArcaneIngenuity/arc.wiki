@@ -20,18 +20,12 @@ Use the [interactive class diagram](http://www.gliffy.com/go/publish/6102142) to
 
 ## Why & How
 
-MVC: A tried, proven approach to eliminating one of the most common areas of confusion when writing code - whether or not one is dealing with control (business) or rendering logic. It is unfortunately less common in real-time applications, where a single logic flow is often used to control both these aspects. Disjunction solves this problem by separating out control and logic into separate functions / classes.
+*MVC* A tried, proven approach to eliminating one of the most common areas of confusion when visual applications writing code - whether or not one is dealing with control (business) or rendering logic. It is unfortunately less common in real-time applications, where a single logic flow is often used to control both these aspects. Disjunction solves this problem by separating out control and logic into separate functions / classes.
 
-Loop control over events: By default, DOM JS is an event-driven language / platform. Events are useful for certain systems - notably form-based, UI-centric applications like most web apps that JS was initially introduced to support; however, even within this traditional remit, complaints have often been heard around the woes of daisy chaining event listeners / handlers in user code. With the notable advent of real-time processing technologies to the JS fold in recent years (WebGL and requestAnimationFrame to name just a couple), a schism becomes apparent between the opaque, browser-internal loop on which the event system is run, and the explicit loops used for control and rendering logic in user code. A complex real-time application needs a single loop where we as the user can carefully order actions that take place based off of existing state.
+*Loop control over events* By default, DOM JS is an event-driven language / platform. Events are useful for certain systems - notably form-based, UI-centric applications like most web apps that JS was initially introduced to support; however, even within this traditional remit, complaints have often been heard around the woes of daisy chaining event listeners / handlers in user code. With the notable advent of real-time processing technologies to the JS fold in recent years (WebGL and requestAnimationFrame to name just a couple), a schism becomes apparent between the opaque, browser-internal loop on which the event system is run, and the explicit loops used for control and rendering logic in user code. A complex real-time application needs a single loop where we as the user can carefully order actions that take place based off of existing state.
 
-This becomes even more critical when we introduce MVC as the primary separation of concerns. Considering that Controller and View code need to run off the same, synchronised state, We now want to ensure that absolutely everything runs off the same processing loop, transparently.
+The latter aspect (loop-based processing) becomes even more critical when we introduce the former (MVC) as our primary [separation of concerns](http://en.wikipedia.org/wiki/Separation_of_concerns). Since Controller and View code need to run off the same, synchronised state, we absolutely must ensure that everything runs off the same processing loop, i.e. no events, transparently. Without this, code-flow rapidly becomes obscure as user code loops and event system attempt to perform their tasks at the correct times. For trivially real-time apps, this is less of an issue.
 
-Disjunction 
-
-Put it this way: If
-
-
-If an app only has a trivial real-time aspect, an approach like disjunction's may be overkill. However, for any more complex app where we need to synchronise operations into different phases
 ## App
 
 The App is the core of all disjunction's processing.
