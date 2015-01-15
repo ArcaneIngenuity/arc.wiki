@@ -10,7 +10,7 @@ Disjunction implements several other conveniences for the real-time applications
 * Provides minimal useful structure while maintaining performance benefits and synchronisation / ordering.
 * (JS) DOM JS's event-based programming model to the loop-based familiar to real-time applications developers; no more callback hell.
 
-Begin by reading the quick [Terminology](Terminology) guide.
+You may wish to view the quick [Terminology](Terminology) guide.
 
 Use the [interactive class diagram](http://www.gliffy.com/go/publish/6102142) to learn about disjunction's architecture.
 
